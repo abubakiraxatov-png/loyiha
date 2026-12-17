@@ -1,18 +1,20 @@
 import { defineConfig, loadEnv } from "vite";
 import react from "@vitejs/plugin-react";
-import arizaHandler from "./api/ariza.js";
-import { handleAdminRoute } from "./local-server.js";
 
-export default defineConfig(({ mode }) => {
-  const env = loadEnv(mode, process.cwd(), "");
-  Object.assign(process.env, env);
+export default defineConfig(({ command, mode }) => {
+  if (command === "serve") {
+    const env = loadEnv(mode, process.cwd(), "");
+    Object.assign(process.env, env);
+  }
 
   return {
     plugins: [
       react(),
       {
         name: "local-api-and-admin",
-        configureServer(server) {
+        async configureServer(server) {
+          const { default: arizaHandler } = await import("./api/ariza.js");
+          const { handleAdminRoute } = await import("./lib/admin-handler.js");
           server.middlewares.use(async (req, res, next) => {
             const pathname = (req.url || "/").split("?")[0];
             if (pathname === "/api/ariza") {

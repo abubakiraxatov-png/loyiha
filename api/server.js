@@ -1,5 +1,5 @@
 import arizaHandler from "./ariza.js";
-import { handleAdminRoute } from "../local-server.js";
+import { handleAdminRoute } from "../lib/admin-handler.js";
 
 export default async function handler(req, res) {
   const pathname = (req.url || "/").split("?")[0];
