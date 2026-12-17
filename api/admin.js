@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
-import { checkAdminAuth } from "../lokal-server.js";
+import { checkAdminAuth } from "../local-server.js";
 
 export default async function handler(req, res) {
   if (!checkAdminAuth(req, res)) return;

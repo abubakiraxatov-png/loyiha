@@ -1,0 +1,7 @@
+local-server.js
+data/
+.env
+arizalar.db
+arizalar.db-*
+node_modules/
+.git/

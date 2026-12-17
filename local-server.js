@@ -122,8 +122,8 @@ export async function handleAdminRoute(req, res) {
   if (pathname === "/api/admin/arizalar" && req.method === "GET") {
     const q = parsedUrl.searchParams.get("q") || "";
     const holat = parsedUrl.searchParams.get("holat") || "";
-    const arizalar = listArizalar({ q, holat });
-    const stats = getArizaStats();
+    const arizalar = await listArizalar({ q, holat });
+    const stats = await getArizaStats();
     sendJson(res, 200, { ok: true, arizalar, stats });
     return true;
   }
@@ -146,13 +146,13 @@ export async function handleAdminRoute(req, res) {
       return true;
     }
 
-    const updated = updateArizaHolat(body.id, holat);
+    const updated = await updateArizaHolat(body.id, holat);
     if (!updated) {
       sendJson(res, 404, { ok: false, error: "Ariza topilmadi" });
       return true;
     }
 
-    sendJson(res, 200, { ok: true, ariza: updated, stats: getArizaStats() });
+    sendJson(res, 200, { ok: true, ariza: updated, stats: await getArizaStats() });
     return true;
   }
 
@@ -170,20 +170,20 @@ export async function handleAdminRoute(req, res) {
       }
     }
 
-    const deleted = deleteAriza(id);
+    const deleted = await deleteAriza(id);
     if (!deleted) {
       sendJson(res, 404, { ok: false, error: "Ariza topilmadi" });
       return true;
     }
 
-    sendJson(res, 200, { ok: true, stats: getArizaStats() });
+    sendJson(res, 200, { ok: true, stats: await getArizaStats() });
     return true;
   }
 
   if (pathname === "/api/admin/csv" && req.method === "GET") {
     const q = parsedUrl.searchParams.get("q") || "";
     const holat = parsedUrl.searchParams.get("holat") || "";
-    const rows = listArizalar({ q, holat });
+    const rows = await listArizalar({ q, holat });
 
     const header = ["ID", "Ism", "Telefon", "Xizmat", "Izoh", "Holat", "Yaratilgan"];
     const csvLines = [

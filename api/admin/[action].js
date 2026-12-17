@@ -1,4 +1,4 @@
-import { handleAdminRoute } from "../../lokal-server.js";
+import { handleAdminRoute } from "../../local-server.js";
 
 export default async function handler(req, res) {
   const handled = await handleAdminRoute(req, res);

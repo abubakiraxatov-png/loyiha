@@ -88,8 +88,8 @@ export default async function handler(req, res) {
     return sendJson(res, 400, { ok: false, error: "Ism va telefon raqam majburiy" });
   }
 
-  // Avval SQLite bazaga saqlanadi; Telegram xatosi saqlashga ta'sir qilmaydi.
-  const ariza = createAriza({ ism, telefon, xizmat, izoh });
+  // Avval bazaga (Blob yoki SQLite) saqlanadi; Telegram xatosi saqlashga ta'sir qilmaydi.
+  const ariza = await createAriza({ ism, telefon, xizmat, izoh });
   const telegram = await notifyTelegram(ariza);
 
   return sendJson(res, 201, {
