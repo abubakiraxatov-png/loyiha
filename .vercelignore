@@ -1,5 +1,5 @@
 local-server.js
-data/
+/data/
 .env
 arizalar.db
 arizalar.db-*
