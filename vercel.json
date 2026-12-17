@@ -1,0 +1,12 @@
+{
+  "functions": {
+    "api/admin.js": {
+      "includeFiles": "admin.html"
+    }
+  },
+  "rewrites": [
+    { "source": "/admin", "destination": "/api/admin" },
+    { "source": "/admin/", "destination": "/api/admin" },
+    { "source": "/((?!api/|admin).*)", "destination": "/index.html" }
+  ]
+}

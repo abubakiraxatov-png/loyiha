@@ -1,0 +1,470 @@
+<!doctype html>
+<html lang="uz">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>KitobRus — Admin panel</title>
+    <style>
+      :root {
+        --bg: #f8fafc;
+        --surface: #ffffff;
+        --text: #0f172a;
+        --muted: #64748b;
+        --border: #e2e8f0;
+        --accent: #059669;
+        --accent-hover: #047857;
+        --danger: #dc2626;
+        --danger-soft: #fef2f2;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.5;
+      }
+
+      .layout {
+        min-height: 100vh;
+        display: grid;
+        grid-template-columns: 240px 1fr;
+      }
+
+      aside {
+        background: var(--text);
+        color: #fff;
+        padding: 1.5rem 1.25rem;
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+      }
+
+      .brand {
+        font-size: 1.15rem;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+      }
+
+      .brand small {
+        display: block;
+        font-size: 0.78rem;
+        font-weight: 500;
+        color: #94a3b8;
+        margin-top: 0.15rem;
+      }
+
+      .aside-nav {
+        display: flex;
+        flex-direction: column;
+        gap: 0.45rem;
+      }
+
+      .aside-nav a,
+      .aside-nav button {
+        width: 100%;
+        text-align: left;
+        background: transparent;
+        border: 0;
+        color: #cbd5e1;
+        text-decoration: none;
+        padding: 0.65rem 0.85rem;
+        border-radius: 8px;
+        font-size: 0.92rem;
+        font-weight: 500;
+        font-family: inherit;
+        cursor: pointer;
+      }
+
+      .aside-nav a.active,
+      .aside-nav a:hover,
+      .aside-nav button:hover {
+        background: rgba(255, 255, 255, 0.1);
+        color: #fff;
+      }
+
+      main {
+        padding: 1.75rem 2rem;
+        min-width: 0;
+      }
+
+      .topbar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        margin-bottom: 1.5rem;
+      }
+
+      .topbar h1 {
+        margin: 0;
+        font-size: 1.4rem;
+      }
+
+      .toolbar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.75rem;
+      }
+
+      .input,
+      .select {
+        height: 40px;
+        padding: 0 0.85rem;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        background: var(--surface);
+        color: var(--text);
+        font-family: inherit;
+        font-size: 0.9rem;
+      }
+
+      .input {
+        min-width: 220px;
+      }
+
+      .btn {
+        height: 40px;
+        padding: 0 1rem;
+        border: 1px solid transparent;
+        border-radius: 8px;
+        font-family: inherit;
+        font-size: 0.88rem;
+        font-weight: 600;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+      }
+
+      .btn-primary {
+        background: var(--accent);
+        color: #fff;
+      }
+
+      .btn-primary:hover {
+        background: var(--accent-hover);
+      }
+
+      .btn-danger {
+        height: 32px;
+        padding: 0 0.75rem;
+        background: var(--danger-soft);
+        color: var(--danger);
+        border-color: #fecaca;
+        font-size: 0.82rem;
+      }
+
+      .btn-danger:hover {
+        background: #fee2e2;
+      }
+
+      .cards {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(120px, 1fr));
+        gap: 0.9rem;
+        margin-bottom: 1.5rem;
+      }
+
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 1rem 1.1rem;
+      }
+
+      .card-label {
+        font-size: 0.8rem;
+        color: var(--muted);
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.03em;
+      }
+
+      .card-value {
+        font-size: 1.6rem;
+        font-weight: 700;
+        margin-top: 0.25rem;
+      }
+
+      .table-wrap {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        overflow-x: auto;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.9rem;
+      }
+
+      th,
+      td {
+        text-align: left;
+        padding: 0.8rem 1rem;
+        border-bottom: 1px solid var(--border);
+        vertical-align: middle;
+      }
+
+      th {
+        background: #f1f5f9;
+        color: var(--muted);
+        font-size: 0.78rem;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        font-weight: 600;
+      }
+
+      tr:last-child td {
+        border-bottom: none;
+      }
+
+      .row-select {
+        height: 32px;
+        padding: 0 0.55rem;
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        background: var(--surface);
+        font-family: inherit;
+        font-size: 0.84rem;
+      }
+
+      .empty {
+        padding: 2rem;
+        text-align: center;
+        color: var(--muted);
+      }
+
+      @media (max-width: 960px) {
+        .layout {
+          grid-template-columns: 1fr;
+        }
+        aside {
+          padding: 1rem 1.25rem;
+        }
+        .aside-nav {
+          flex-direction: row;
+          flex-wrap: wrap;
+        }
+        .aside-nav a,
+        .aside-nav button {
+          width: auto;
+        }
+        .cards {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="layout">
+      <aside>
+        <div class="brand">
+          KitobRus
+          <small>Admin boshqaruv paneli</small>
+        </div>
+        <nav class="aside-nav" aria-label="Admin menyu">
+          <a href="/admin" class="active">Arizalar</a>
+          <button type="button" id="aside-csv-btn">Excel'ga yuklash</button>
+          <a href="/">Saytga qaytish</a>
+        </nav>
+      </aside>
+
+      <main>
+        <div class="topbar">
+          <h1>Arizalar</h1>
+          <div class="toolbar">
+            <input
+              id="search-input"
+              class="input"
+              type="search"
+              placeholder="Ism, telefon yoki izoh bo'yicha qidirish..."
+            />
+            <select id="status-filter" class="select" aria-label="Holat filtri">
+              <option value="">Barcha holatlar</option>
+              <option value="yangi">Yangi</option>
+              <option value="jarayonda">Jarayonda</option>
+              <option value="mijoz">Mijoz</option>
+              <option value="rad">Rad</option>
+            </select>
+            <button id="csv-btn" class="btn btn-primary" type="button">
+              Excel'ga yuklash
+            </button>
+          </div>
+        </div>
+
+        <section class="cards" aria-label="Holatlar statistikasi">
+          <div class="card">
+            <div class="card-label">Jami</div>
+            <div class="card-value" id="stat-jami">0</div>
+          </div>
+          <div class="card">
+            <div class="card-label">Yangi</div>
+            <div class="card-value" id="stat-yangi">0</div>
+          </div>
+          <div class="card">
+            <div class="card-label">Jarayonda</div>
+            <div class="card-value" id="stat-jarayonda">0</div>
+          </div>
+          <div class="card">
+            <div class="card-label">Mijoz</div>
+            <div class="card-value" id="stat-mijoz">0</div>
+          </div>
+          <div class="card">
+            <div class="card-label">Rad</div>
+            <div class="card-value" id="stat-rad">0</div>
+          </div>
+        </section>
+
+        <section class="table-wrap" aria-label="Arizalar jadvali">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Ism</th>
+                <th>Telefon</th>
+                <th>Xizmat</th>
+                <th>Izoh</th>
+                <th>Holat</th>
+                <th>Sana</th>
+                <th>Amal</th>
+              </tr>
+            </thead>
+            <tbody id="ariza-tbody"></tbody>
+          </table>
+          <div id="empty-state" class="empty" hidden>Arizalar topilmadi.</div>
+        </section>
+      </main>
+    </div>
+
+    <script>
+      const HOLATLAR = ["yangi", "jarayonda", "mijoz", "rad"];
+      const searchInput = document.getElementById("search-input");
+      const statusFilter = document.getElementById("status-filter");
+      const tbody = document.getElementById("ariza-tbody");
+      const emptyState = document.getElementById("empty-state");
+      const csvBtn = document.getElementById("csv-btn");
+      const asideCsvBtn = document.getElementById("aside-csv-btn");
+
+      function updateStats(stats) {
+        document.getElementById("stat-jami").textContent = String(stats.jami ?? 0);
+        document.getElementById("stat-yangi").textContent = String(stats.yangi ?? 0);
+        document.getElementById("stat-jarayonda").textContent = String(stats.jarayonda ?? 0);
+        document.getElementById("stat-mijoz").textContent = String(stats.mijoz ?? 0);
+        document.getElementById("stat-rad").textContent = String(stats.rad ?? 0);
+      }
+
+      function createTextCell(value) {
+        const td = document.createElement("td");
+        td.textContent = value == null || value === "" ? "—" : String(value);
+        return td;
+      }
+
+      async function changeStatus(id, holat) {
+        const res = await fetch("/api/admin/holat", {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ id, holat })
+        });
+        const data = await res.json();
+        if (res.ok && data.ok) {
+          updateStats(data.stats);
+        }
+      }
+
+      async function removeRow(id) {
+        if (!window.confirm(`#${id} raqamli arizani o'chirishni tasdiqlaysizmi?`)) {
+          return;
+        }
+        const res = await fetch(`/api/admin/ochirish?id=${encodeURIComponent(id)}`, {
+          method: "DELETE"
+        });
+        const data = await res.json();
+        if (res.ok && data.ok) {
+          await loadArizalar();
+        }
+      }
+
+      function renderRows(rows) {
+        tbody.textContent = "";
+        emptyState.hidden = rows.length > 0;
+
+        for (const row of rows) {
+          const tr = document.createElement("tr");
+          tr.appendChild(createTextCell(row.id));
+          tr.appendChild(createTextCell(row.ism));
+          tr.appendChild(createTextCell(row.telefon));
+          tr.appendChild(createTextCell(row.xizmat));
+          tr.appendChild(createTextCell(row.izoh));
+
+          const statusTd = document.createElement("td");
+          const select = document.createElement("select");
+          select.className = "row-select";
+          for (const h of HOLATLAR) {
+            const opt = document.createElement("option");
+            opt.value = h;
+            opt.textContent = h;
+            if (row.holat === h) opt.selected = true;
+            select.appendChild(opt);
+          }
+          select.addEventListener("change", () => changeStatus(row.id, select.value));
+          statusTd.appendChild(select);
+          tr.appendChild(statusTd);
+
+          tr.appendChild(createTextCell(row.yaratilgan));
+
+          const actionTd = document.createElement("td");
+          const delBtn = document.createElement("button");
+          delBtn.type = "button";
+          delBtn.className = "btn btn-danger";
+          delBtn.textContent = "O'chirish";
+          delBtn.addEventListener("click", () => removeRow(row.id));
+          actionTd.appendChild(delBtn);
+          tr.appendChild(actionTd);
+
+          tbody.appendChild(tr);
+        }
+      }
+
+      async function loadArizalar() {
+        const params = new URLSearchParams();
+        if (searchInput.value.trim()) params.set("q", searchInput.value.trim());
+        if (statusFilter.value) params.set("holat", statusFilter.value);
+
+        const res = await fetch(`/api/admin/arizalar?${params.toString()}`);
+        if (!res.ok) return;
+        const data = await res.json();
+        if (data.ok) {
+          updateStats(data.stats);
+          renderRows(data.arizalar);
+        }
+      }
+
+      function downloadCsv() {
+        const params = new URLSearchParams();
+        if (searchInput.value.trim()) params.set("q", searchInput.value.trim());
+        if (statusFilter.value) params.set("holat", statusFilter.value);
+        window.location.href = `/api/admin/csv?${params.toString()}`;
+      }
+
+      let searchTimer;
+      searchInput.addEventListener("input", () => {
+        clearTimeout(searchTimer);
+        searchTimer = setTimeout(loadArizalar, 200);
+      });
+      statusFilter.addEventListener("change", loadArizalar);
+      csvBtn.addEventListener("click", downloadCsv);
+      asideCsvBtn.addEventListener("click", downloadCsv);
+
+      loadArizalar();
+    </script>
+  </body>
+</html>
